@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Image → Text OCR</title>
+  <link rel="stylesheet" href="./styles2.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Image → Digital Text</h1>
+      <p>Offline OCR with Tesseract.js and optional Cloud OCR</p>
+    </header>
+
+    <section class="inputs">
+      <div class="provider">
+        <label for="provider">Provider</label>
+        <select id="provider">
+          <option value="tesseract">Client-side (Tesseract.js)</option>
+          <option value="google">Google Cloud Vision</option>
+          <option value="azure">Microsoft Azure AI Vision</option>
+          <option value="aws">Amazon Textract</option>
+        </select>
+      </div>
+
+      <div class="upload">
+        <label class="file-label">
+          <input type="file" id="file" accept="image/*" />
+          <span>Choose image</span>
+        </label>
+        <div id="drop" class="drop">Drop or paste image here</div>
+      </div>
+
+      <div class="options">
+        <label class="toggle">
+          <input type="checkbox" id="use-nlm" checked />
+          <span>Use correction</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="use-fields" checked />
+          <span>Enable field mapping</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="show-boxes" />
+          <span>Show boxes</span>
+        </label>
+      </div>
+
+      <div class="cloud-keys">
+        <div data-for="google" class="key-group hidden">
+          <div class="row">
+            <label>Google API Key</label>
+            <input id="google-key" type="password" placeholder="Key" />
+          </div>
+        </div>
+        <div data-for="azure" class="key-group hidden">
+          <div class="row">
+            <label>Azure Endpoint</label>
+            <input id="azure-endpoint" type="text" placeholder="https://<resource>.cognitiveservices.azure.com" />
+          </div>
+          <div class="row">
+            <label>Azure Key</label>
+            <input id="azure-key" type="password" placeholder="Key" />
+          </div>
+        </div>
+        <div data-for="aws" class="key-group hidden">
+          <div class="row">
+            <label>AWS Region</label>
+            <input id="aws-region" type="text" placeholder="us-east-1" />
+          </div>
+          <div class="row">
+            <label>Access Key ID</label>
+            <input id="aws-akid" type="password" placeholder="AKIA..." />
+          </div>
+          <div class="row">
+            <label>Secret Access Key</label>
+            <input id="aws-secret" type="password" placeholder="Secret" />
+          </div>
+          <div class="row">
+            <label>Session Token (optional)</label>
+            <input id="aws-session" type="password" placeholder="Token" />
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="run">Extract Text</button>
+        <button id="clear">Clear</button>
+      </div>
+    </section>
+
+    <section class="preview">
+      <div class="image-wrap">
+        <img id="img" alt="preview" />
+        <canvas id="overlay"></canvas>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="col">
+        <h3>Raw Text</h3>
+        <textarea id="raw" spellcheck="false"></textarea>
+      </div>
+      <div class="col">
+        <h3>Corrected Text</h3>
+        <textarea id="clean" spellcheck="false"></textarea>
+      </div>
+    </section>
+
+    <section class="fields">
+      <h3>Field Mapping</h3>
+      <div id="fields" class="grid"></div>
+    </section>
+    <section class="analysis">
+      <h3>Alphabet Analysis</h3>
+      <div class="alpha">
+        <div class="row">
+          <div class="label">Uppercase</div>
+          <div id="alpha-upper" class="alpha-grid"></div>
+        </div>
+        <div class="row">
+          <div class="label">Lowercase</div>
+          <div id="alpha-lower" class="alpha-grid"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/tesseract.js@v4.0.2/dist/tesseract.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

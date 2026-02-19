@@ -1,0 +1,28 @@
+* { box-sizing: border-box }
+html, body { height: 100% }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: #0f1220; color: #e7e9ee }
+.container { max-width: 900px; margin: 40px auto; padding: 0 20px }
+h1 { font-weight: 700; margin: 0 0 20px; font-size: 28px }
+.dropzone { border: 2px dashed #475569; border-radius: 12px; padding: 28px; text-align: center; background: #111428 }
+.dropzone.dragover { border-color: #38bdf8; background: #0d1428 }
+.dropzone p { margin: 0 0 12px; color: #cbd5e1 }
+#chooseBtn { background: #38bdf8; color: #0b1220; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer }
+#chooseBtn:hover { filter: brightness(1.05) }
+.controls { display: flex; gap: 12px; align-items: center; margin: 18px 0 }
+select { background: #0b1220; color: #e7e9ee; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px }
+button { background: #22c55e; color: #0b1220; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer }
+button:disabled { opacity: .6; cursor: not-allowed }
+.preview { background: #0b1220; border: 1px solid #334155; border-radius: 12px; padding: 16px }
+#preview { max-width: 100%; max-height: 360px; display: block; margin: 0 auto }
+.status { margin: 12px 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #a3e635 }
+.output textarea { width: 100%; min-height: 240px; background: #0b1220; color: #e7e9ee; border: 1px solid #334155; border-radius: 12px; padding: 12px; resize: vertical; line-height: 1.4 }
+@keyframes blink { 50% { opacity: 0 } }
+.blink { animation: blink 1s steps(1, end) infinite }
+.panel { background: #0b1220; border: 1px solid #334155; border-radius: 12px; padding: 12px; margin: 12px 0 }
+.panel-row { display: flex; gap: 12px; align-items: center; margin-bottom: 8px }
+.panel-row label { width: 160px }
+.panel-row input { flex: 1; background: #0b1220; color: #e7e9ee; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px }
+.panel textarea { width: 100%; background: #0b1220; color: #e7e9ee; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px }
+.hidden { display: none }
+.fields { margin: 12px 0; background: #0b1220; border: 1px solid #334155; border-radius: 12px; padding: 12px; white-space: pre-wrap }
+.confidence { margin: 8px 0; color: #a3e635 }
